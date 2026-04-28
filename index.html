@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umar Aziz — Local SEO Expert | MENA & Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0d0d0d;
+  --white:#ffffff;
+  --off-white:#f7f6f3;
+  --orange:#ff5c28;
+  --orange-dark:#d94400;
+  --orange-glow:rgba(255,92,40,0.15);
+  --gray-100:#f0eeea;
+  --gray-200:#d9d6ce;
+  --gray-400:#9a9690;
+  --gray-600:#5c5952;
+  --gray-800:#2a2825;
+  --text-muted:#7a7672;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:normal}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(255,92,40,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.12s ease;transform:translate(-50%,-50%)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid rgba(255,255,255,0.07);background:rgba(13,13,13,0.9);backdrop-filter:blur(20px)}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--white);text-decoration:none;letter-spacing:-0.02em}
+.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{font-size:0.82rem;font-weight:400;color:rgba(255,255,255,0.55);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--orange);color:var(--white)!important;padding:0.5rem 1.4rem;border-radius:4px;font-weight:600!important;letter-spacing:0.06em!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--orange-dark)!important}
+
+/* HERO */
+.hero{min-height:100vh;padding:7rem 5% 5rem;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:var(--black)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-glow{position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,92,40,0.12) 0%,transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-200px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,92,40,0.06) 0%,transparent 65%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:1200px;width:100%;display:grid;grid-template-columns:1fr 480px;gap:5rem;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(255,92,40,0.4);padding:0.4rem 1rem;border-radius:2px;margin-bottom:2rem;animation:slideIn 0.7s ease both}
+.live-dot{width:7px;height:7px;background:var(--orange);border-radius:50%;animation:pulse 1.5s ease infinite}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(3rem,5.5vw,5.2rem);font-weight:900;line-height:1.02;letter-spacing:-0.04em;margin-bottom:1.8rem;animation:slideIn 0.7s ease 0.15s both}
+.hero-h1 em{font-style:italic;color:var(--orange)}
+.hero-h1 .underline-wrap{position:relative;display:inline-block}
+.hero-h1 .underline-wrap::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;animation:underlineIn 0.6s ease 1s forwards}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:520px;font-weight:300;margin-bottom:2.5rem;animation:slideIn 0.7s ease 0.3s both}
+.hero-sub strong{color:rgba(255,255,255,0.8);font-weight:500}
+.hero-form{display:flex;gap:0;animation:slideIn 0.7s ease 0.45s both;margin-bottom:2rem}
+.hero-form input{flex:1;padding:0.9rem 1.2rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-right:none;border-radius:4px 0 0 4px;font-family:'Sora',sans-serif;font-size:0.9rem;color:var(--white);outline:none;transition:border-color 0.2s}
+.hero-form input::placeholder{color:rgba(255,255,255,0.3)}
+.hero-form input:focus{border-color:var(--orange)}
+.hero-form button{background:var(--orange);color:var(--white);border:none;padding:0.9rem 1.8rem;font-family:'Sora',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;cursor:pointer;border-radius:0 4px 4px 0;transition:background 0.2s;white-space:nowrap}
+.hero-form button:hover{background:var(--orange-dark)}
+.hero-trust{display:flex;gap:2.5rem;animation:slideIn 0.7s ease 0.6s both}
+.trust-item{display:flex;flex-direction:column}
+.trust-num{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--white);line-height:1}
+.trust-num span{color:var(--orange)}
+.trust-label{font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.2rem}
+
+/* HERO VISUAL RIGHT */
+.hero-visual{position:relative;animation:fadeIn 1s ease 0.5s both}
+.profile-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:2rem;position:relative;overflow:hidden}
+.profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),transparent)}
+.profile-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.profile-avatar{width:64px;height:64px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--white);flex-shrink:0}
+.profile-name{font-size:1.1rem;font-weight:700;color:var(--white)}
+.profile-role{font-size:0.78rem;color:var(--orange);font-weight:500;margin-top:0.2rem;letter-spacing:0.04em}
+.verified-badge{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.68rem;font-weight:600;color:#34d399;letter-spacing:0.06em;text-transform:uppercase;margin-top:0.3rem}
+.verified-badge::before{content:'✓';font-size:10px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem}
+.mini-stat{background:rgba(255,255,255,0.04);border-radius:10px;padding:0.9rem;border:1px solid rgba(255,255,255,0.07);transition:border-color 0.3s}
+.mini-stat:hover{border-color:rgba(255,92,40,0.4)}
+.mini-stat-num{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:900;color:var(--white)}
+.mini-stat-label{font-size:0.68rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em;margin-top:0.15rem}
+.market-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.market-tag{font-size:0.72rem;font-weight:500;padding:0.3rem 0.7rem;border-radius:3px;letter-spacing:0.04em}
+.market-tag.active{background:rgba(255,92,40,0.2);color:var(--orange);border:1px solid rgba(255,92,40,0.3)}
+.market-tag.neutral{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.08)}
+
+/* FLOATING BADGES */
+.float-badge{position:absolute;background:var(--gray-800);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.6rem 0.9rem;font-size:0.72rem;font-weight:500;display:flex;align-items:center;gap:0.4rem;animation:float 3s ease-in-out infinite}
+.float-badge.left{left:-60px;top:40%;animation-delay:0s}
+.float-badge.bottom{right:-20px;bottom:-20px;animation-delay:1.5s}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#34d399;flex-shrink:0}
+
+/* LOGOS */
+.logos-section{padding:3rem 5%;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02)}
+.logos-label{text-align:center;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.14em;color:rgba(255,255,255,0.3);margin-bottom:2rem;font-weight:600}
+.logos-track{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.logo-item{font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.2);transition:color 0.3s;cursor:default}
+.logo-item:hover{color:rgba(255,255,255,0.5)}
+
+/* SECTIONS */
+section{padding:7rem 5%}
+.container{max-width:1200px;margin:0 auto}
+.section-kicker{font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem}
+.section-h2{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-0.03em;color:var(--white)}
+.section-h2 em{font-style:italic;color:var(--orange)}
+.section-sub{font-size:1rem;color:rgba(255,255,255,0.45);line-height:1.75;font-weight:300;max-width:520px;margin-top:1rem}
+
+/* WHAT I DO */
+.what-section{background:var(--black)}
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden;margin-top:3.5rem}
+.what-card{background:var(--black);padding:2.5rem 2rem;transition:background 0.3s;cursor:default;position:relative;overflow:hidden}
+.what-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.what-card:hover{background:rgba(255,92,40,0.05)}
+.what-card:hover::after{transform:scaleX(1)}
+.what-num{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:rgba(255,92,40,0.15);line-height:1;margin-bottom:1.2rem;transition:color 0.3s}
+.what-card:hover .what-num{color:rgba(255,92,40,0.35)}
+.what-title{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.6rem;letter-spacing:-0.01em}
+.what-desc{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.7;font-weight:300}
+.what-arrow{display:inline-block;margin-top:1.2rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);opacity:0;transform:translateX(-8px);transition:all 0.3s}
+.what-card:hover .what-arrow{opacity:1;transform:translateX(0)}
+
+/* RESULTS */
+.results-section{background:rgba(255,255,255,0.02)}
+.results-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3.5rem}
+.results-list{display:flex;flex-direction:column;gap:0}
+.result-row{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.07);cursor:default;transition:all 0.25s;position:relative}
+.result-row:first-child{border-top:1px solid rgba(255,255,255,0.07)}
+.result-row:hover{padding-left:0.5rem}
+.result-pos{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--orange);min-width:2.5rem;text-align:center;line-height:1}
+.result-info{flex:1}
+.result-kw{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.3rem}
+.result-loc{font-size:0.72rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em}
+.result-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:100px;margin-top:0.6rem;overflow:hidden}
+.result-fill{height:100%;background:linear-gradient(90deg,var(--orange),rgba(255,92,40,0.4));border-radius:100px;transition:width 1.5s cubic-bezier(0.16,1,0.3,1)}
+.result-vol{font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.35);min-width:3.5rem;text-align:right}
+
+/* BIG NUMBERS */
+.big-numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden}
+.big-num-card{background:var(--black);padding:2.5rem 2rem;text-align:center;transition:background 0.3s;cursor:default}
+.big-num-card:hover{background:rgba(255,92,40,0.05)}
+.big-num-val{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:900;color:var(--white);line-height:1;letter-spacing:-0.04em}
+.big-num-val span{color:var(--orange)}
+.big-num-label{font-size:0.75rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.6rem;font-weight:600}
+
+/* GMB SECTION */
+.gmb-section{background:var(--black);position:relative;overflow:hidden}
+.gmb-section::before{content:'GMB';position:absolute;right:-80px;top:50%;transform:translateY(-50%);font-family:'Fraunces',serif;font-size:18rem;font-weight:900;color:rgba(255,255,255,0.02);pointer-events:none;line-height:1;letter-spacing:-0.05em}
+.gmb-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.gmb-features{display:flex;flex-direction:column;gap:0;margin-top:2rem}
+.gmb-feat{padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;gap:1.2rem;cursor:default;transition:padding-left 0.25s}
+.gmb-feat:first-child{border-top:1px solid rgba(255,255,255,0.07)}
+.gmb-feat:hover{padding-left:0.5rem}
+.gmb-feat-num{font-family:'Fraunces',serif;font-size:1rem;font-weight:900;color:var(--orange);min-width:1.5rem;padding-top:2px}
+.gmb-feat h4{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.3rem}
+.gmb-feat p{font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.6;font-weight:300}
+
+.gmb-mockup{position:sticky;top:100px}
+.gmb-phone{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:1.5rem;position:relative}
+.gmb-phone::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),rgba(255,92,40,0));border-radius:20px 20px 0 0}
+.listing-top{display:flex;gap:1rem;align-items:center;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:1.2rem}
+.listing-icon{width:52px;height:52px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.listing-biz{font-size:0.95rem;font-weight:700;color:var(--white)}
+.listing-cat{font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:0.2rem}
+.listing-rating{display:flex;align-items:center;gap:6px;margin-top:0.3rem}
+.listing-rating .stars{color:#f5a623;font-size:13px;letter-spacing:1px}
+.listing-rating .num{font-size:0.8rem;font-weight:700;color:var(--white)}
+.listing-rating .count{font-size:0.72rem;color:rgba(255,255,255,0.3)}
+.gmb-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-bottom:1.2rem}
+.gmb-action{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.7rem 0.3rem;text-align:center;font-size:0.68rem;color:rgba(255,255,255,0.5);font-weight:500}
+.gmb-action .icon{font-size:1rem;display:block;margin-bottom:0.2rem}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
+.gmb-metric{background:rgba(255,255,255,0.04);border-radius:8px;padding:0.9rem;border:1px solid rgba(255,255,255,0.07);text-align:center}
+.gmb-metric-val{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:900;color:var(--white);line-height:1}
+.gmb-metric-lbl{font-size:0.64rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-top:0.2rem}
+.rank-indicator{display:flex;align-items:center;justify-content:space-between;background:rgba(255,92,40,0.1);border:1px solid rgba(255,92,40,0.25);border-radius:8px;padding:0.8rem 1rem;margin-top:1rem}
+.rank-ind-left{font-size:0.78rem;color:rgba(255,255,255,0.6);font-weight:500}
+.rank-ind-right{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:900;color:var(--orange)}
+
+/* REVIEWS */
+.reviews-section{background:rgba(255,255,255,0.02)}
+.reviews-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem}
+.overall-rating{text-align:right}
+.rating-big{font-family:'Fraunces',serif;font-size:4rem;font-weight:900;color:var(--white);line-height:1}
+.rating-big span{color:var(--orange)}
+.rating-stars{color:#f5a623;font-size:1.2rem;letter-spacing:2px;margin:0.3rem 0}
+.rating-count{font-size:0.78rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.08em}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.review-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1.8rem;transition:all 0.3s;cursor:default;position:relative}
+.review-card:hover{border-color:rgba(255,92,40,0.25);background:rgba(255,92,40,0.04);transform:translateY(-4px)}
+.review-quote{font-size:2.5rem;font-family:'Fraunces',serif;font-weight:900;color:var(--orange);opacity:0.4;line-height:1;margin-bottom:0.5rem}
+.review-text{font-size:0.87rem;color:rgba(255,255,255,0.6);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:1.5rem}
+.review-footer{display:flex;align-items:center;gap:0.85rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.07)}
+.review-av{width:38px;height:38px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:var(--white);flex-shrink:0}
+.review-name{font-size:0.85rem;font-weight:600;color:var(--white)}
+.review-loc{font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:0.1rem}
+.review-stars-sm{color:#f5a623;font-size:11px;letter-spacing:1px;margin-top:0.1rem}
+
+/* ABOUT */
+.about-section{background:var(--black)}
+.about-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-frame{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:2.5rem;text-align:center;position:relative;overflow:hidden}
+.about-frame::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),transparent)}
+.about-initials{width:100px;height:100px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:2.5rem;font-weight:900;color:var(--white);margin:0 auto 1.5rem}
+.about-name-big{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;color:var(--white);margin-bottom:0.3rem}
+.about-title-small{font-size:0.78rem;color:var(--orange);font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.about-creds{display:flex;flex-direction:column;gap:0.5rem;margin-top:1.5rem;text-align:left}
+.cred-row{display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;color:rgba(255,255,255,0.5);padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.cred-row:last-child{border:none}
+.cred-icon{color:var(--orange);font-size:0.9rem;width:1.2rem;text-align:center}
+.about-text-block p{font-size:0.95rem;color:rgba(255,255,255,0.5);line-height:1.85;font-weight:300;margin-bottom:1.2rem}
+.about-text-block p strong{color:rgba(255,255,255,0.85);font-weight:600}
+.about-pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem}
+.about-pill{font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.4rem 0.9rem;border-radius:3px;background:rgba(255,92,40,0.12);color:var(--orange);border:1px solid rgba(255,92,40,0.2)}
+
+/* CTA SECTION */
+.cta-section{background:var(--orange);position:relative;overflow:hidden;padding:6rem 5%}
+.cta-section::before{content:'LOCAL SEO';position:absolute;right:-60px;top:50%;transform:translateY(-50%);font-family:'Fraunces',serif;font-size:12rem;font-weight:900;color:rgba(0,0,0,0.08);pointer-events:none;line-height:1;white-space:nowrap}
+.cta-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:3rem;position:relative;z-index:2}
+.cta-left h2{font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:var(--black);line-height:1.05;letter-spacing:-0.03em}
+.cta-left p{font-size:1rem;color:rgba(0,0,0,0.6);margin-top:0.75rem;font-weight:300}
+.cta-right{display:flex;gap:1rem;flex-shrink:0}
+.btn-dark{background:var(--black);color:var(--white);padding:1rem 2.2rem;border-radius:4px;font-size:0.88rem;font-weight:700;letter-spacing:0.04em;text-decoration:none;display:inline-block;transition:all 0.25s}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.btn-outline-dark{background:transparent;color:var(--black);padding:1rem 2.2rem;border-radius:4px;font-size:0.88rem;font-weight:700;letter-spacing:0.04em;text-decoration:none;display:inline-block;border:2px solid var(--black);transition:all 0.25s}
+.btn-outline-dark:hover{background:rgba(0,0,0,0.08)}
+
+/* CONTACT */
+.contact-section{background:var(--black)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-info-block{margin-top:2rem}
+.contact-detail{display:flex;align-items:center;gap:1rem;padding:1.2rem 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.contact-detail:first-child{border-top:1px solid rgba(255,255,255,0.07)}
+.contact-icon{width:40px;height:40px;background:rgba(255,92,40,0.1);border:1px solid rgba(255,92,40,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-detail-text{font-size:0.9rem;color:rgba(255,255,255,0.6);font-weight:400}
+.contact-detail-text strong{display:block;font-size:0.72rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:0.15rem}
+.contact-form-block{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:2.5rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;font-family:'Sora',sans-serif;font-size:0.875rem;color:var(--white);outline:none;transition:border-color 0.2s;appearance:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.2)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange)}
+.form-group select option{background:var(--gray-800)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit-btn{width:100%;background:var(--orange);color:var(--white);border:none;padding:1rem;font-family:'Sora',sans-serif;font-size:0.875rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border-radius:6px;transition:all 0.25s;margin-top:0.5rem}
+.submit-btn:hover{background:var(--orange-dark);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:var(--gray-800);padding:3rem 5%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-left{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;color:var(--white)}
+.footer-left span{color:var(--orange)}
+.footer-mid{font-size:0.75rem;color:rgba(255,255,255,0.2);letter-spacing:0.04em}
+.footer-right{display:flex;gap:1.5rem}
+.footer-right a{font-size:0.75rem;color:rgba(255,255,255,0.3);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.footer-right a:hover{color:var(--orange)}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--orange);padding:0.9rem 0;overflow:hidden;display:flex}
+.marquee-inner{display:flex;gap:0;animation:marquee 18s linear infinite;white-space:nowrap}
+.marquee-item{font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(0,0,0,0.6);padding:0 2rem;display:flex;align-items:center;gap:1.5rem;flex-shrink:0}
+.marquee-item::after{content:'✦';color:rgba(0,0,0,0.3);font-size:0.55rem}
+
+/* ANIMATIONS */
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.85)}}
+@keyframes underlineIn{to{transform:scaleX(1)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}.hero-visual{display:none}
+  .what-grid{grid-template-columns:1fr 1fr}
+  .results-wrapper,.gmb-wrapper,.about-wrapper,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .reviews-grid{grid-template-columns:1fr}
+  .cta-inner{flex-direction:column;text-align:center}
+  nav .nav-links{display:none}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Umar<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#gmb">GMB</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Work With Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><div class="live-dot"></div>Available for New Projects</div>
+      <h1 class="hero-h1">
+        Rank #1 on<br>Google <em>Locally.</em><br><span class="underline-wrap">Guaranteed.</span>
+      </h1>
+      <p class="hero-sub">
+        I help businesses dominate local search in <strong>Pakistan, UAE, Saudi Arabia & the MENA region</strong> — through precision Local SEO and Google My Business mastery.
+      </p>
+      <div class="hero-form">
+        <input type="text" placeholder="Enter your website URL...">
+        <button onclick="handleAnalyze(this)">Analyze My Site →</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <span class="trust-num">200<span>+</span></span>
+          <span class="trust-label">Businesses Ranked</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">5<span>+</span></span>
+          <span class="trust-label">Years Experience</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">3</span>
+          <span class="trust-label">Key Markets</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-badge left">
+        <div class="badge-dot"></div>
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.7);font-weight:500">GMB Certified</span>
+      </div>
+      <div class="float-badge bottom">
+        <div class="badge-dot"></div>
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.7);font-weight:500">Top Rankings ↑</span>
+      </div>
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="profile-avatar">UA</div>
+          <div>
+            <div class="profile-name">Umar Aziz</div>
+            <div class="profile-role">Local SEO Expert</div>
+            <div class="verified-badge">Verified Specialist</div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-num">200+</div>
+            <div class="mini-stat-label">Clients Ranked</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">5.0★</div>
+            <div class="mini-stat-label">Average Rating</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">95%</div>
+            <div class="mini-stat-label">Top 3 Success</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">3</div>
+            <div class="mini-stat-label">Regions Covered</div>
+          </div>
+        </div>
+        <div class="market-tags">
+          <span class="market-tag active">🇵🇰 Pakistan</span>
+          <span class="market-tag active">🇦🇪 UAE</span>
+          <span class="market-tag active">🇸🇦 KSA</span>
+          <span class="market-tag neutral">🇪🇬 Egypt</span>
+          <span class="market-tag neutral">🇶🇦 Qatar</span>
+          <span class="market-tag neutral">🇰🇼 Kuwait</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Local SEO Expert</span>
+    <span class="marquee-item">Google My Business</span>
+    <span class="marquee-item">MENA Region Specialist</span>
+    <span class="marquee-item">Map Pack Rankings</span>
+    <span class="marquee-item">Pakistan Market</span>
+    <span class="marquee-item">Citation Building</span>
+    <span class="marquee-item">Review Management</span>
+    <span class="marquee-item">GMB Suspension Recovery</span>
+    <span class="marquee-item">Local SEO Expert</span>
+    <span class="marquee-item">Google My Business</span>
+    <span class="marquee-item">MENA Region Specialist</span>
+    <span class="marquee-item">Map Pack Rankings</span>
+    <span class="marquee-item">Pakistan Market</span>
+    <span class="marquee-item">Citation Building</span>
+    <span class="marquee-item">Review Management</span>
+    <span class="marquee-item">GMB Suspension Recovery</span>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div class="logos-section">
+  <div class="logos-label">Trusted by businesses across</div>
+  <div class="logos-track">
+    <span class="logo-item">Lahore</span>
+    <span class="logo-item">Islamabad</span>
+    <span class="logo-item">Karachi</span>
+    <span class="logo-item">Dubai</span>
+    <span class="logo-item">Riyadh</span>
+    <span class="logo-item">Abu Dhabi</span>
+    <span class="logo-item">Cairo</span>
+    <span class="logo-item">Doha</span>
+    <span class="logo-item">Kuwait City</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="what-section" id="services">
+  <div class="container">
+    <div class="section-kicker reveal">What I Do</div>
+    <h2 class="section-h2 reveal">Every service built for<br><em>one outcome:</em> #1 rankings.</h2>
+    <div class="what-grid reveal" style="transition-delay:0.2s">
+      <div class="what-card">
+        <div class="what-num">01</div>
+        <div class="what-title">Local SEO Strategy</div>
+        <p class="what-desc">Custom geo-targeted campaigns built around your market — city-level keyword domination and local authority building from day one.</p>
+        <div class="what-arrow">Explore →</div>
+      </div>
+      <div class="what-card">
+        <div class="what-num">02</div>
+        <div class="what-title">GMB Optimization</div>
+        <p class="what-desc">Full Google My Business setup, optimization, posting strategy, and ongoing management to maximize your visibility in local search.</p>
+        <div class="what-arrow">Explore →</div>
+      </div>
+      <div class="what-card">
+        <div class="what-num">03</div>
+        <div class="what-title">Review Management</div>
+        <p class="what-desc">Ethical review generation campaigns, professional response management, and reputation strategy that builds lasting trust signals.</p>
+        <div class="what-arrow">Explore →</div>
+      </div>
+      <div class="what-card">
+        <div class="what-num">04</div>
+        <div class="what-title">Citation Building</div>
+        <p class="what-desc">NAP-consistent directory submissions across Pakistan, UAE, and MENA's top local directories — in English, Urdu, and Arabic.</p>
+        <div class="what-arrow">Explore →</div>
+      </div>
+      <div class="what-card">
+        <div class="what-num">05</div>
+        <div class="what-title">Local Keyword Research</div>
+        <p class="what-desc">Deep-dive competitor analysis and hyper-local keyword mapping targeting real buyer intent in your specific city and language.</p>
+        <div class="what-arrow">Explore →</div>
+      </div>
+      <div class="what-card">
+        <div class="what-num">06</div>
+        <div class="what-title">GMB Suspension Recovery</div>
+        <p class="what-desc">Expert reinstatement service for suspended Google Business Profiles — I know the process and I get listings live fast.</p>
+        <div class="what-arrow">Explore →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section" id="results">
+  <div class="container">
+    <div class="section-kicker reveal">Proven Results</div>
+    <div class="results-wrapper">
+      <div>
+        <h2 class="section-h2 reveal-left">Real businesses.<br><em>Real rankings.</em></h2>
+        <p class="section-sub reveal-left" style="transition-delay:0.15s">These aren't projections. These are live keyword positions I've achieved for clients across Pakistan and the MENA region.</p>
+        <div class="results-list reveal-left" style="transition-delay:0.3s">
+          <div class="result-row">
+            <div class="result-pos">#1</div>
+            <div class="result-info">
+              <div class="result-kw">Best Restaurant Lahore</div>
+              <div class="result-loc">📍 Lahore, Pakistan</div>
+              <div class="result-bar"><div class="result-fill" style="width:0" data-width="98%"></div></div>
+            </div>
+            <div class="result-vol">12K/mo</div>
+          </div>
+          <div class="result-row">
+            <div class="result-pos">#1</div>
+            <div class="result-info">
+              <div class="result-kw">Dentist near me Dubai</div>
+              <div class="result-loc">📍 Dubai, UAE</div>
+              <div class="result-bar"><div class="result-fill" style="width:0" data-width="96%"></div></div>
+            </div>
+            <div class="result-vol">8.4K/mo</div>
+          </div>
+          <div class="result-row">
+            <div class="result-pos">#2</div>
+            <div class="result-info">
+              <div class="result-kw">AC Repair Service Karachi</div>
+              <div class="result-loc">📍 Karachi, Pakistan</div>
+              <div class="result-bar"><div class="result-fill" style="width:0" data-width="88%"></div></div>
+            </div>
+            <div class="result-vol">6.1K/mo</div>
+          </div>
+          <div class="result-row">
+            <div class="result-pos">#1</div>
+            <div class="result-info">
+              <div class="result-kw">Digital Marketing Agency Riyadh</div>
+              <div class="result-loc">📍 Riyadh, Saudi Arabia</div>
+              <div class="result-bar"><div class="result-fill" style="width:0" data-width="93%"></div></div>
+            </div>
+            <div class="result-vol">4.8K/mo</div>
+          </div>
+          <div class="result-row">
+            <div class="result-pos">#1</div>
+            <div class="result-info">
+              <div class="result-kw">Property Dealer Islamabad</div>
+              <div class="result-loc">📍 Islamabad, Pakistan</div>
+              <div class="result-bar"><div class="result-fill" style="width:0" data-width="91%"></div></div>
+            </div>
+            <div class="result-vol">3.5K/mo</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="big-numbers">
+          <div class="big-num-card">
+            <div class="big-num-val"><span>95</span>%</div>
+            <div class="big-num-label">Top 3 Pack Rate</div>
+          </div>
+          <div class="big-num-card">
+            <div class="big-num-val">200<span>+</span></div>
+            <div class="big-num-label">Businesses Ranked</div>
+          </div>
+          <div class="big-num-card">
+            <div class="big-num-val"><span>3×</span></div>
+            <div class="big-num-label">Average Traffic Lift</div>
+          </div>
+          <div class="big-num-card">
+            <div class="big-num-val">5<span>+</span></div>
+            <div class="big-num-label">Years in Local SEO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GMB SECTION -->
+<section class="gmb-section" id="gmb">
+  <div class="container">
+    <div class="gmb-wrapper">
+      <div>
+        <div class="section-kicker reveal">GMB Expertise</div>
+        <h2 class="section-h2 reveal">I don't just optimize<br>GMB. I <em>own</em> it.</h2>
+        <p class="section-sub reveal" style="transition-delay:0.15s">Google My Business is where local rankings are won or lost. I've spent years mastering every signal, every feature, every edge that puts businesses in the 3-pack.</p>
+        <div class="gmb-features reveal" style="transition-delay:0.3s">
+          <div class="gmb-feat">
+            <div class="gmb-feat-num">01</div>
+            <div>
+              <h4>Full Profile Optimization</h4>
+              <p>Categories, attributes, service areas, descriptions, photos, products — every field optimized to signal relevance to Google's local algorithm.</p>
+            </div>
+          </div>
+          <div class="gmb-feat">
+            <div class="gmb-feat-num">02</div>
+            <div>
+              <h4>Strategic Google Posts</h4>
+              <p>Regular offers, events, and updates that keep your profile fresh, engaged, and ahead of inactive competitors.</p>
+            </div>
+          </div>
+          <div class="gmb-feat">
+            <div class="gmb-feat-num">03</div>
+            <div>
+              <h4>Review Generation System</h4>
+              <p>Ethical, sustainable review campaigns that build your rating and create the social proof that converts searchers into customers.</p>
+            </div>
+          </div>
+          <div class="gmb-feat">
+            <div class="gmb-feat-num">04</div>
+            <div>
+              <h4>Suspension Recovery Expert</h4>
+              <p>If your GMB has been suspended, I know exactly how to handle reinstatement — fast, clean, and with long-term stability.</p>
+            </div>
+          </div>
+          <div class="gmb-feat">
+            <div class="gmb-feat-num">05</div>
+            <div>
+              <h4>Q&A & Insights Management</h4>
+              <p>Proactive Q&A management and monthly reporting on profile views, direction requests, and call conversions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gmb-mockup reveal-right">
+        <div class="gmb-phone">
+          <div class="listing-top">
+            <div class="listing-icon">📍</div>
+            <div>
+              <div class="listing-biz">Al Baraka Dental Clinic</div>
+              <div class="listing-cat">Dentist · Dubai Healthcare City</div>
+              <div class="listing-rating">
+                <span class="stars">★★★★★</span>
+                <span class="num">4.9</span>
+                <span class="count">(623 reviews)</span>
+              </div>
+            </div>
+          </div>
+          <div class="gmb-actions">
+            <div class="gmb-action"><span class="icon">📞</span>Call</div>
+            <div class="gmb-action"><span class="icon">🗺️</span>Directions</div>
+            <div class="gmb-action"><span class="icon">🌐</span>Website</div>
+          </div>
+          <div class="metrics-row">
+            <div class="gmb-metric">
+              <div class="gmb-metric-val">4.2K</div>
+              <div class="gmb-metric-lbl">Views/mo</div>
+            </div>
+            <div class="gmb-metric">
+              <div class="gmb-metric-val">318</div>
+              <div class="gmb-metric-lbl">Calls/mo</div>
+            </div>
+            <div class="gmb-metric">
+              <div class="gmb-metric-val">+340%</div>
+              <div class="gmb-metric-lbl">Growth</div>
+            </div>
+          </div>
+          <div class="rank-indicator">
+            <span class="rank-ind-left">Local Pack Position</span>
+            <span class="rank-ind-right">#1 in Dubai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div>
+        <div class="section-kicker">Client Reviews</div>
+        <h2 class="section-h2">What clients say<br>about working with <em>me.</em></h2>
+      </div>
+      <div class="overall-rating">
+        <div class="rating-big">4<span>.9</span></div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">Based on Google Reviews</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-quote">"</div>
+        <p class="review-text">Umar completely transformed our online presence in Dubai. Within 90 days, we went from page 3 to the local 3-pack. Phone calls doubled and walk-ins increased by 60%.</p>
+        <div class="review-footer">
+          <div class="review-av">AK</div>
+          <div>
+            <div class="review-name">Ahmed Al-Khalidi</div>
+            <div class="review-loc">Restaurant Owner · Dubai, UAE</div>
+            <div class="review-stars-sm">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.1s">
+        <div class="review-quote">"</div>
+        <p class="review-text">Best investment I made for my Lahore clinic. Umar understands the Pakistan market like no one else. Our GMB now gets over 2,000 views every single month.</p>
+        <div class="review-footer">
+          <div class="review-av">DR</div>
+          <div>
+            <div class="review-name">Dr. Rehman Malik</div>
+            <div class="review-loc">Medical Clinic · Lahore, Pakistan</div>
+            <div class="review-stars-sm">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.2s">
+        <div class="review-quote">"</div>
+        <p class="review-text">We hired Umar for our 4 Riyadh locations. His understanding of Arabic search behavior and the Saudi market is exceptional. Results speak for themselves.</p>
+        <div class="review-footer">
+          <div class="review-av">MA</div>
+          <div>
+            <div class="review-name">Mohammad Al-Amin</div>
+            <div class="review-loc">Retail Chain · Riyadh, KSA</div>
+            <div class="review-stars-sm">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.3s">
+        <div class="review-quote">"</div>
+        <p class="review-text">My GMB was suspended for 3 months. Umar got it reinstated in 6 days and then optimized it to rank #1 in Karachi. Incredible expertise and responsiveness.</p>
+        <div class="review-footer">
+          <div class="review-av">SS</div>
+          <div>
+            <div class="review-name">Sana Sheikh</div>
+            <div class="review-loc">Beauty Salon · Karachi, Pakistan</div>
+            <div class="review-stars-sm">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.4s">
+        <div class="review-quote">"</div>
+        <p class="review-text">Working with Umar was seamless from day one. He handles everything — the strategy, the execution, and the reporting. Our Abu Dhabi business is now #2 in the map pack.</p>
+        <div class="review-footer">
+          <div class="review-av">FH</div>
+          <div>
+            <div class="review-name">Fatima Hassan</div>
+            <div class="review-loc">Law Firm · Abu Dhabi, UAE</div>
+            <div class="review-stars-sm">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.5s">
+        <div class="review-quote">"</div>
+        <p class="review-text">Umar ranks in both English and Urdu — that's rare and incredibly valuable for the Pakistan market. Our Islamabad real estate firm is now dominating local search.</p>
+        <div class="review-footer">
+          <div class="review-av">TK</div>
+          <div>
+            <div class="review-name">Tariq Khan</div>
+            <div class="review-loc">Real Estate · Islamabad, Pakistan</div>
+            <div class="review-stars-sm">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-wrapper">
+      <div class="reveal-left">
+        <div class="about-frame">
+          <div class="about-initials">UA</div>
+          <div class="about-name-big">Umar Aziz</div>
+          <div class="about-title-small">Local SEO Expert · GMB Specialist</div>
+          <div class="about-creds">
+            <div class="cred-row"><span class="cred-icon">📍</span>Based in Pakistan · Available Globally</div>
+            <div class="cred-row"><span class="cred-icon">🌐</span>MENA · Middle East · South Asia</div>
+            <div class="cred-row"><span class="cred-icon">💬</span>English · Urdu · Roman Urdu</div>
+            <div class="cred-row"><span class="cred-icon">⭐</span>5.0 Google Rating · 200+ Clients</div>
+            <div class="cred-row"><span class="cred-icon">🗺️</span>Google My Business Specialist</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-kicker">About Me</div>
+        <h2 class="section-h2" style="margin-bottom:1.5rem">I've spent 5+ years<br>mastering <em>local search.</em></h2>
+        <div class="about-text-block">
+          <p>I'm Umar Aziz — a Local SEO specialist who lives and breathes local search rankings. Over the past <strong>5+ years</strong>, I've helped over <strong>200 businesses</strong> across Pakistan, UAE, Saudi Arabia, and the wider MENA region claim their spot at the top of Google Maps.</p>
+          <p>My edge? I understand the nuances of <strong>local markets that international agencies simply miss</strong> — the Urdu keywords, the Arabic search behavior, the directory landscape specific to Lahore or Dubai. I don't apply generic SEO. I build strategies that fit your city.</p>
+          <p>Whether you're a restaurant in DHA Lahore, a clinic in Dubai Healthcare City, or a retail chain in Riyadh — if you want to be the <strong>first name searchers see</strong>, I'm the person to call.</p>
+        </div>
+        <div class="about-pills">
+          <span class="about-pill">Local SEO</span>
+          <span class="about-pill">GMB Expert</span>
+          <span class="about-pill">MENA Markets</span>
+          <span class="about-pill">Urdu SEO</span>
+          <span class="about-pill">Arabic SEO</span>
+          <span class="about-pill">Citation Building</span>
+          <span class="about-pill">Review Strategy</span>
+          <span class="about-pill">Suspension Recovery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <h2>Ready to rank #1<br>in your local market?</h2>
+      <p>Let's build a strategy that gets your business in front of the right customers.</p>
+    </div>
+    <div class="cta-right">
+      <a href="#contact" class="btn-dark">Get Free Audit →</a>
+      <a href="#reviews" class="btn-outline-dark">See Results</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-kicker reveal">Let's Talk</div>
+    <h2 class="section-h2 reveal">Start your journey<br>to <em>local dominance.</em></h2>
+    <div class="contact-grid" style="margin-top:3.5rem">
+      <div class="reveal-left">
+        <p style="font-size:1rem;color:rgba(255,255,255,0.45);line-height:1.8;font-weight:300;max-width:400px">Whether you're in Lahore, Dubai, or Riyadh — I work with businesses worldwide. Tell me about your goals and I'll put together a free local SEO audit within 24 hours.</p>
+        <div class="contact-info-block">
+          <div class="contact-detail">
+            <div class="contact-icon">📧</div>
+            <div class="contact-detail-text"><strong>Email</strong>umar@umaraziz.com</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail-text"><strong>Based In</strong>Pakistan · Available Internationally</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">🌐</div>
+            <div class="contact-detail-text"><strong>Markets</strong>MENA · Middle East · South Asia</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">⚡</div>
+            <div class="contact-detail-text"><strong>Response Time</strong>Within 24 hours</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form-block">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Ahmed Khan">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="ahmed@company.com">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Business Location</label>
+              <select>
+                <option>Pakistan</option>
+                <option>UAE / Dubai</option>
+                <option>Saudi Arabia</option>
+                <option>Qatar</option>
+                <option>Kuwait</option>
+                <option>Other MENA</option>
+                <option>International</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select>
+                <option>Local SEO Strategy</option>
+                <option>GMB Optimization</option>
+                <option>GMB Suspension Recovery</option>
+                <option>Review Management</option>
+                <option>Full SEO Audit</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tell Me About Your Business</label>
+            <textarea placeholder="What's your business, where are you located, and what are your ranking goals?"></textarea>
+          </div>
+          <button class="submit-btn" onclick="handleSubmit(this)">Send Message — Get Free Audit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Umar<span>.</span></div>
+  <div class="footer-mid">© 2025 Umar Aziz · Local SEO Expert · All rights reserved</div>
+  <div class="footer-right">
+    <a href="#services">Services</a>
+    <a href="#results">Results</a>
+    <a href="#gmb">GMB</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx-5+'px';cursor.style.top=my-5+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.what-card,.review-card,.result-row,.gmb-feat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.transform='translate(-50%,-50%) scale(1.5)';ring.style.borderColor='rgba(255,92,40,0.8)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(255,92,40,0.5)'});
+});
+
+// SCROLL REVEAL
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80)}});
+},{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
+revealEls.forEach(el=>obs.observe(el));
+
+// ANIMATE BARS
+const barObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.result-fill').forEach(bar=>{
+        setTimeout(()=>bar.style.width=bar.dataset.width,200);
+      });
+    }
+  });
+},{threshold:0.3});
+const resultsSection=document.querySelector('.results-list');
+if(resultsSection)barObs.observe(resultsSection);
+
+// FORM
+function handleAnalyze(btn){
+  const input=btn.previousElementSibling;
+  if(!input.value.trim()){input.style.borderColor='var(--orange)';input.focus();return;}
+  btn.textContent='Analyzing...';
+  setTimeout(()=>{btn.textContent='Audit Ready — Check Email ✓';btn.style.background='#16a34a';},1800);
+  setTimeout(()=>{btn.textContent='Analyze My Site →';btn.style.background='';input.value='';},4000);
+}
+function handleSubmit(btn){
+  btn.textContent='Sending...';
+  setTimeout(()=>{btn.textContent='Message Sent — I\'ll Reply in 24hrs ✓';btn.style.background='#16a34a';},1200);
+  setTimeout(()=>{btn.textContent='Send Message — Get Free Audit';btn.style.background='';},4000);
+}
+
+// SMOOTH NAV
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
